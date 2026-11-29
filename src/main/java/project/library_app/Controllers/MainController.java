@@ -22,6 +22,9 @@ public class MainController {
     private VBox leftVBOX;
 
     @FXML
+    private VBox innerLeftVBOX;
+
+    @FXML
     public void initialize() {
         itemChoiceBox.setValue("Select Media Type");
         itemChoiceBox.getItems().addAll("Book", "DVD", "Audio Media", "Other Media");
@@ -33,10 +36,10 @@ public class MainController {
         String type = itemChoiceBox.getValue();
 
         switch (type) {
-            case "Book" -> LeftPanelPopulator.populateForBook(leftVBOX);
-            case "DVD" -> LeftPanelPopulator.populateForDVD(leftVBOX);
-            case "Audio Media" -> LeftPanelPopulator.populateForAudio(leftVBOX);
-            case "Other Media" -> LeftPanelPopulator.populateForOther(leftVBOX);
+            case "Book" -> LeftPanelPopulator.populateForBook(innerLeftVBOX);
+            case "DVD" -> LeftPanelPopulator.populateForDVD(innerLeftVBOX);
+            case "Audio Media" -> LeftPanelPopulator.populateForAudio(innerLeftVBOX);
+            case "Other Media" -> LeftPanelPopulator.populateForOther(innerLeftVBOX);
         }
     }
 }

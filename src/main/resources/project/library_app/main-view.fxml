@@ -133,6 +133,7 @@
                   <VBox fx:id="leftVBOX" prefHeight="200.0" prefWidth="100.0" spacing="5.0">
                      <children>
                         <ChoiceBox fx:id="itemChoiceBox" prefWidth="150.0" />
+                        <VBox fx:id="innerLeftVBOX" prefHeight="323.0" prefWidth="153.0" />
                      </children>
                      <padding>
                         <Insets left="5.0" right="5.0" top="10.0" />
