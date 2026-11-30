@@ -7,13 +7,6 @@ import javafx.scene.layout.VBox;
 import project.library_app.App.LeftPanelPopulator;
 
 public class MainController {
-//    @FXML
-//    private Label testField;
-//
-//    @FXML
-//    protected void onAddItem() {
-//        testField.setText("Working");
-//    }
 
     @FXML
     private ChoiceBox<String> itemChoiceBox;
@@ -27,7 +20,7 @@ public class MainController {
     @FXML
     public void initialize() {
         itemChoiceBox.setValue("Select Media Type");
-        itemChoiceBox.getItems().addAll("Book", "DVD", "Audio Media", "Other Media");
+        itemChoiceBox.getItems().addAll("Author", "Book", "DVD", "Audio Media", "Other Media");
         itemChoiceBox.setOnAction(e -> onTypeChange());
     }
 
@@ -36,6 +29,7 @@ public class MainController {
         String type = itemChoiceBox.getValue();
 
         switch (type) {
+            case "Author" -> LeftPanelPopulator.populateForAuthor(innerLeftVBOX);
             case "Book" -> LeftPanelPopulator.populateForBook(innerLeftVBOX);
             case "DVD" -> LeftPanelPopulator.populateForDVD(innerLeftVBOX);
             case "Audio Media" -> LeftPanelPopulator.populateForAudio(innerLeftVBOX);
