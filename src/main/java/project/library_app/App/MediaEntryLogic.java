@@ -1,6 +1,6 @@
 package project.library_app.App;
 
-import project.library_app.App.Cache.*;
+import project.library_app.App.Cache.AppCache;
 
 public class MediaEntryLogic {
 
@@ -21,7 +21,8 @@ public class MediaEntryLogic {
     }
 
     public static void newAuthor(String name, int birthYear) {
-        Cache.authors.add(new Author(name, birthYear));
+        Author author = new Author(name, birthYear);
+        AppCache.getAuthors().add(author);
         System.out.println("New author entry: " + name + " " + birthYear);
     }
 }

@@ -4,8 +4,8 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
-import project.library_app.Controllers.MainController;
-import project.library_app.App.MediaEntryLogic;
+import javafx.util.StringConverter;
+import project.library_app.App.Cache.AppCache;
 
 public class LeftPanelPopulator {
 
@@ -25,11 +25,20 @@ public class LeftPanelPopulator {
         ISBN.setPromptText("ISBN");
         year.setPromptText("Year");
 
-        for (int i = 0; i < Cache.authors.size(); i++) {
-            author.getItems().addAll(Cache.authors.get(i));
-        }
+        // Bind directly to the shared observable list so newly added authors show up immediately
+        author.setItems(AppCache.getAuthors());
+        author.setConverter(new StringConverter<>() {
+            @Override
+            public String toString(Author a) { return a == null ? "" : a.getName() + " (" + a.getBirthYear() + ")"; }
+            @Override
+            public Author fromString(String s) { return null; }
+        });
 
         submit.setOnAction(e -> {
+            if (author.getValue() == null) {
+                System.out.println("No author selected; add an author first and select it.");
+                return;
+            }
             try {
                 int yearValue = Integer.parseInt(year.getText().trim());
                 MediaEntryLogic.newBook(title.getText(), author.getValue(), ISBN.getText(), yearValue);

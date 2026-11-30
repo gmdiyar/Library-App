@@ -14,4 +14,6 @@ module project.library_app {
     opens project.library_app.Controllers to javafx.fxml;
     exports project.library_app.App;
     opens project.library_app.App to javafx.fxml;
+    exports project.library_app.App.Cache;
+    opens project.library_app.App.Cache to javafx.fxml;
 }
