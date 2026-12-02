@@ -11,7 +11,7 @@
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="project.library_app.Controllers.MainController">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="project.library_app.Controllers.MainController">
    <center>
       <TabPane prefHeight="400.0" prefWidth="453.0" tabClosingPolicy="UNAVAILABLE" BorderPane.alignment="CENTER">
         <tabs>
@@ -21,13 +21,13 @@
                     <tabs>
                         <Tab text="Books">
                            <content>
-                              <TableView>
+                              <TableView fx:id="booksTable">
                                  <columns>
-                                    <TableColumn maxWidth="95.0" minWidth="-1.0" prefWidth="95.0" text="Title" />
-                                    <TableColumn prefWidth="82.0" text="ISBN" />
-                                    <TableColumn prefWidth="70.0" text="Year" />
-                                    <TableColumn prefWidth="68.0" text="Units Lent" />
-                                    <TableColumn prefWidth="68.0" text="Author" />
+                                    <TableColumn fx:id="booksTitleColumn" maxWidth="95.0" minWidth="-1.0" prefWidth="95.0" text="Title" />
+                                    <TableColumn fx:id="booksIdColumn" prefWidth="82.0" text="ID" />
+                                    <TableColumn fx:id="booksYearColumn" prefWidth="70.0" text="Year" />
+                                    <TableColumn fx:id="booksUnitsColumn" prefWidth="68.0" text="Units Lent" />
+                                    <TableColumn fx:id="booksAuthorColumn" prefWidth="68.0" text="Author" />
                                  </columns>
                                  <columnResizePolicy>
                                     <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
@@ -39,10 +39,10 @@
                            <content>
                               <TableView prefHeight="200.0" prefWidth="200.0">
                                 <columns>
-                                  <TableColumn prefWidth="144.0" text="Title" />
-                                  <TableColumn prefWidth="133.0" text="ID" />
-                                    <TableColumn prefWidth="84.0" text="Year" />
-                                    <TableColumn prefWidth="76.0" text="Units Lent" />
+                                  <TableColumn fx:id="dvdsTitleColumn" prefWidth="144.0" text="Title" />
+                                  <TableColumn fx:id="dvdIdColumn" prefWidth="133.0" text="ID" />
+                                    <TableColumn fx:id="dvdYearColumn" prefWidth="84.0" text="Year" />
+                                    <TableColumn fx:id="dvdUnitsColumn" prefWidth="76.0" text="Units Lent" />
                                 </columns>
                                  <columnResizePolicy>
                                     <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
@@ -50,15 +50,15 @@
                               </TableView>
                            </content>
                       </Tab>
-                        <Tab text="Digital Media">
+                        <Tab text="Audiobooks">
                            <content>
                               <TableView prefHeight="200.0" prefWidth="200.0">
                                 <columns>
-                                  <TableColumn prefWidth="77.0" text="Type" />
-                                  <TableColumn prefWidth="157.0" text="Title" />
-                                    <TableColumn prefWidth="75.0" text="Year" />
-                                    <TableColumn prefWidth="65.0" text="ID" />
-                                    <TableColumn prefWidth="63.0" text="Units Lent" />
+                                  <TableColumn fx:id="audiobookTitleColumn" prefWidth="77.0" text="Title" />
+                                    <TableColumn fx:id="audiobookYearColumn" prefWidth="83.0" text="Year" />
+                                  <TableColumn fx:id="audiobookNarratorColumn" prefWidth="149.0" text="Narrator" />
+                                    <TableColumn fx:id="audiobookIdColumn" prefWidth="65.0" text="ID" />
+                                    <TableColumn fx:id="audiobookUnitsColumn" prefWidth="63.0" text="Units Lent" />
                                 </columns>
                                  <columnResizePolicy>
                                     <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />

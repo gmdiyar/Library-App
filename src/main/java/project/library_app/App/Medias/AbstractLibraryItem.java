@@ -1,16 +1,32 @@
-package project.library_app.App;
+package project.library_app.App.Medias;
 
 public abstract class AbstractLibraryItem implements Comparable<AbstractLibraryItem>{
     private final String title;
-    private final String ISBN;
+    private final int id;
     private final int year;
     private int checkoutCount;
 
-    public AbstractLibraryItem(String title, String ISBN, int year) {
+    public AbstractLibraryItem(String title, int id, int year) {
         this.title = title;
-        this.ISBN = ISBN;
+        this.id = id;
         this.year = year;
         this.checkoutCount = 0;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public int getYear() {
+        return year;
+    }
+
+    public int getUnitsLent() {
+        return checkoutCount;
     }
 
     public abstract int getLoanPeriodDays();
@@ -24,7 +40,7 @@ public abstract class AbstractLibraryItem implements Comparable<AbstractLibraryI
     public String toString() {
         return "Title: " + title
                 + " Year: " + year
-                + " ISBN: " + ISBN
+                + " id: " + id
                 + " Checked out: " + checkoutCount + " times. "
                 + " Loan period: " + getLoanPeriodDays() + " days";
     }
