@@ -37,7 +37,7 @@
                         </Tab>
                       <Tab text="DVDs">
                            <content>
-                              <TableView prefHeight="200.0" prefWidth="200.0">
+                              <TableView fx:id="dvdsTable" prefHeight="200.0" prefWidth="200.0">
                                 <columns>
                                   <TableColumn fx:id="dvdsTitleColumn" prefWidth="144.0" text="Title" />
                                   <TableColumn fx:id="dvdIdColumn" prefWidth="133.0" text="ID" />
@@ -52,7 +52,7 @@
                       </Tab>
                         <Tab text="Audiobooks">
                            <content>
-                              <TableView prefHeight="200.0" prefWidth="200.0">
+                              <TableView fx:id="audiobooksTable" prefHeight="200.0" prefWidth="200.0">
                                 <columns>
                                   <TableColumn fx:id="audiobookTitleColumn" prefWidth="77.0" text="Title" />
                                     <TableColumn fx:id="audiobookYearColumn" prefWidth="83.0" text="Year" />
@@ -72,6 +72,21 @@
                                  <columns>
                                     <TableColumn fx:id="authorNameColumn" prefWidth="77.0" text="Name" />
                                     <TableColumn fx:id="authorBirthYearColumn" prefWidth="63.0" text="Birth year" />
+                                 </columns>
+                                 <columnResizePolicy>
+                                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                                 </columnResizePolicy>
+                              </TableView>
+                           </content>
+                        </Tab>
+                        <Tab text="Misc Items">
+                           <content>
+                              <TableView fx:id="miscTable">
+                                 <columns>
+                                    <TableColumn fx:id="miscTitleColumn" maxWidth="95.0" minWidth="-1.0" prefWidth="95.0" text="Title" />
+                                    <TableColumn fx:id="miscIdColumn" prefWidth="82.0" text="ID" />
+                                    <TableColumn fx:id="miscTypeColumn" prefWidth="70.0" text="Type" />
+                                    <TableColumn fx:id="miscUnitsColumn" prefWidth="68.0" text="Units Lent" />
                                  </columns>
                                  <columnResizePolicy>
                                     <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
@@ -159,6 +174,8 @@
                <content>
                   <VBox prefHeight="200.0" prefWidth="100.0" spacing="5.0">
                      <children>
+                        <ChoiceBox prefWidth="150.0" />
+                        <ChoiceBox prefWidth="150.0" />
                         <Button mnemonicParsing="false" prefHeight="25.0" prefWidth="165.0" text="Checkout Item" />
                      </children>
                      <padding>

@@ -1,20 +1,15 @@
 package project.library_app.Controllers;
 
-import javafx.beans.property.ReadOnlyIntegerWrapper;
 import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.fxml.FXML;
 import javafx.scene.control.ChoiceBox;
-import javafx.scene.control.Tab;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.layout.VBox;
-import project.library_app.App.Medias.AudioBook;
-import project.library_app.App.Medias.Author;
+import project.library_app.App.Medias.*;
 import project.library_app.App.Cache.AppCache;
 import project.library_app.App.LeftPanelPopulator;
-import project.library_app.App.Medias.Book;
-import project.library_app.App.Medias.DVD;
 
 public class MainController {
 
@@ -26,7 +21,6 @@ public class MainController {
     private VBox innerLeftVBOX;
 
     //AUTHORS TABLE
-
     @FXML
     private TableView<Author> authorsTable;
     @FXML
@@ -35,7 +29,6 @@ public class MainController {
     private TableColumn<Author, Integer> authorBirthYearColumn;
 
     //BOOKS TABLE
-
     @FXML
     private TableView<Book> booksTable;
     @FXML
@@ -50,7 +43,6 @@ public class MainController {
     private TableColumn<Book, String> booksAuthorColumn;
 
     // DVDS TABLE
-
     @FXML
     private TableView<DVD> dvdsTable;
     @FXML
@@ -63,7 +55,6 @@ public class MainController {
     private TableColumn<DVD, Integer> dvdUnitsColumn;
 
     // AUDIOBOOKS TABLE
-
     @FXML
     private TableView<AudioBook> audiobooksTable;
     @FXML
@@ -76,6 +67,17 @@ public class MainController {
     private TableColumn<AudioBook, Integer> audiobookIdColumn;
     @FXML
     private TableColumn<AudioBook, Integer> audiobookUnitsColumn;
+
+    @FXML
+    private TableView<MiscItem> miscTable;
+    @FXML
+    private TableColumn<MiscItem, String> miscTitleColumn;
+    @FXML
+    private TableColumn<MiscItem, Integer> miscIdColumn;
+    @FXML
+    private TableColumn<MiscItem, String> miscTypeColumn;
+    @FXML
+    private TableColumn<MiscItem, Integer> miscUnitsColumn;
 
     @FXML
     public void initialize() {
@@ -102,6 +104,14 @@ public class MainController {
         audiobookIdColumn.setCellValueFactory(c -> new ReadOnlyObjectWrapper<>(c.getValue().getId()));
         audiobookUnitsColumn.setCellValueFactory(c -> new ReadOnlyObjectWrapper<>(c.getValue().getUnitsLent()));
         audiobooksTable.setItems(AppCache.getAudiobooks());
+
+        // Misc items data listeners
+
+        miscTitleColumn.setCellValueFactory(c -> new ReadOnlyStringWrapper(c.getValue().getTitle()));
+        miscTypeColumn.setCellValueFactory(c -> new ReadOnlyObjectWrapper<>(c.getValue().getType()));
+        miscIdColumn.setCellValueFactory(c -> new ReadOnlyObjectWrapper<>(c.getValue().getId()));
+        miscUnitsColumn.setCellValueFactory(c -> new ReadOnlyObjectWrapper<>(c.getValue().getUnitsLent()));
+        miscTable.setItems(AppCache.getMiscitems());
 
         // Authors data listeners
         authorNameColumn.setCellValueFactory(c -> new ReadOnlyStringWrapper(c.getValue().getName()));
