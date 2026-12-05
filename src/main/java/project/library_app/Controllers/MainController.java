@@ -3,20 +3,27 @@ package project.library_app.Controllers;
 import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.layout.VBox;
+import project.library_app.App.Checkout.Patron;
 import project.library_app.App.Medias.*;
 import project.library_app.App.Cache.AppCache;
 import project.library_app.App.LeftPanelPopulator;
 
 public class MainController {
 
+    // Checkout UI controller references
+    @FXML
+    public ChoiceBox<String> patronItemChoiceBox;
+    @FXML
+    public ChoiceBox<String> checkoutItemChoiceBox;
+
+    // Choice box for adding media and vbox reference for populating left menu
     @FXML
     private ChoiceBox<String> itemChoiceBox;
-    @FXML
-    private VBox leftVBOX;
     @FXML
     private VBox innerLeftVBOX;
 
@@ -68,6 +75,7 @@ public class MainController {
     @FXML
     private TableColumn<AudioBook, Integer> audiobookUnitsColumn;
 
+    // MISC TABLE
     @FXML
     private TableView<MiscItem> miscTable;
     @FXML
@@ -78,6 +86,22 @@ public class MainController {
     private TableColumn<MiscItem, String> miscTypeColumn;
     @FXML
     private TableColumn<MiscItem, Integer> miscUnitsColumn;
+
+    // PATRONS TABLE
+    @FXML
+    TableView<Patron> patronsTable;
+    @FXML
+    TableColumn<Patron, String> patronsFirstnameColumn;
+    @FXML
+    TableColumn<Patron, String> patronsLastnameColumn;
+    @FXML
+    TableColumn<Patron, Integer> patronsIdColumn;
+    @FXML
+    TableColumn<Patron, Integer> patronsAgeColumn;
+    @FXML
+    TableColumn<Patron, Integer> patronsItemCount;
+    @FXML
+    Button registerPatronButton;
 
     @FXML
     public void initialize() {
@@ -106,7 +130,6 @@ public class MainController {
         audiobooksTable.setItems(AppCache.getAudiobooks());
 
         // Misc items data listeners
-
         miscTitleColumn.setCellValueFactory(c -> new ReadOnlyStringWrapper(c.getValue().getTitle()));
         miscTypeColumn.setCellValueFactory(c -> new ReadOnlyObjectWrapper<>(c.getValue().getType()));
         miscIdColumn.setCellValueFactory(c -> new ReadOnlyObjectWrapper<>(c.getValue().getId()));
@@ -118,10 +141,23 @@ public class MainController {
         authorBirthYearColumn.setCellValueFactory(c -> new ReadOnlyObjectWrapper<>(c.getValue().getBirthYear()));
         authorsTable.setItems(AppCache.getAuthors());
 
+        // Patrons data listeners
+        patronsLastnameColumn.setCellValueFactory(c -> new ReadOnlyStringWrapper(c.getValue().getLastName()));
+        patronsFirstnameColumn.setCellValueFactory(c -> new ReadOnlyStringWrapper(c.getValue().getFirstName()));
+        patronsAgeColumn.setCellValueFactory(c -> new ReadOnlyObjectWrapper<>(c.getValue().getAge()));
+        patronsIdColumn.setCellValueFactory(c -> new ReadOnlyObjectWrapper<>(c.getValue().getId()));
+        patronsItemCount.setCellValueFactory(c -> new ReadOnlyObjectWrapper<>(c.getValue().getItemCount()));
+        patronsTable.setItems(AppCache.getPatrons());
+
         // Other UI data initiation stuff
         itemChoiceBox.setValue("Select Media Type");
         itemChoiceBox.getItems().addAll("Author", "Book", "DVD", "Audio Media", "Other Media");
         itemChoiceBox.setOnAction(e -> onTypeChange());
+
+        patronItemChoiceBox.setValue("Patron");
+        checkoutItemChoiceBox.setValue("Item");
+        // todo
+        // registerPatronButton.setOnAction();
     }
 
     @FXML
