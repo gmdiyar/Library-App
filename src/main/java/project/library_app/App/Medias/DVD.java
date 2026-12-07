@@ -1,11 +1,11 @@
 package project.library_app.App.Medias;
 
-public class DVD extends AbstractLibraryItem {
+public class DVD extends LibraryItem {
 
     private final int runTime;
 
-    public DVD(String title, int id, int year, int runTime) {
-        super(title, id, year);
+    public DVD(String title, String isbn, int year, int runTime) {
+        super(title, isbn, year);
         this.runTime = runTime;
     }
 
@@ -15,6 +15,6 @@ public class DVD extends AbstractLibraryItem {
 
     @Override
     public int getLoanPeriodDays() {
-        return 0;
+        return 7;
     }
 }

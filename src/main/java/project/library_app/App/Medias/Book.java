@@ -2,12 +2,12 @@ package project.library_app.App.Medias;
 
 import java.util.Objects;
 
-public class Book extends AbstractLibraryItem {
+public class Book extends LibraryItem implements Renewable {
 
     private final Author author;
 
-    public Book(String title, Author author, int id, int year) {
-        super(title, id, year);
+    public Book(String title, Author author, String isbn, int year) {
+        super(title, isbn, year);
         this.author = author;
     }
 
@@ -19,16 +19,8 @@ public class Book extends AbstractLibraryItem {
         return author.getName();
     }
 
-    public int getId() {
-        return super.getId();
-    }
-
     public int getYear() {
         return super.getYear();
-    }
-
-    public int getUnitsLent() {
-        return 0;
     }
 
     @Override
@@ -37,13 +29,24 @@ public class Book extends AbstractLibraryItem {
     }
 
     @Override
+    public boolean renew() {
+        return true;
+    }
+
+    @Override
     public boolean equals(Object obj) {
-        return super.equals(obj);
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof Book other)) {
+            return false;
+        }
+        return Objects.equals(getIsbn(), other.getIsbn());
     }
 
     @Override
     public int hashCode() {
-        return Objects.hashCode(author);
+        return Objects.hash(getIsbn());
     }
 
 }

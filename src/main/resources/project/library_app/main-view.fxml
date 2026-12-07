@@ -4,6 +4,7 @@
 <?import javafx.scene.Cursor?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ChoiceBox?>
+<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.ListView?>
 <?import javafx.scene.control.Tab?>
 <?import javafx.scene.control.TabPane?>
@@ -23,7 +24,7 @@
                     <tabs>
                         <Tab text="Books">
                            <content>
-                              <TableView fx:id="booksTable">
+                              <TableView fx:id="booksTable" prefHeight="342.0" prefWidth="280.0">
                                  <columns>
                                     <TableColumn fx:id="booksTitleColumn" maxWidth="95.0" minWidth="-1.0" prefWidth="95.0" text="Title" />
                                     <TableColumn fx:id="booksIdColumn" prefWidth="82.0" text="ID" />
@@ -105,13 +106,13 @@
                     <tabs>
                       <Tab text="Books">
                            <content>
-                              <TableView prefHeight="200.0" prefWidth="200.0">
+                              <TableView fx:id="loanBooksTable" prefHeight="200.0" prefWidth="200.0">
                                 <columns>
-                                  <TableColumn prefWidth="122.0" text="Title" />
-                                  <TableColumn prefWidth="90.0" text="ISBN" />
-                                    <TableColumn prefWidth="61.0" text="Year" />
-                                    <TableColumn prefWidth="103.0" text="Time Remaining" />
-                                    <TableColumn prefWidth="97.0" text="Author" />
+                                  <TableColumn fx:id="loanBooksTitleColumn" prefWidth="122.0" text="Title" />
+                                  <TableColumn fx:id="loanBooksIsbnColumn" prefWidth="90.0" text="ISBN" />
+                                    <TableColumn fx:id="loanBooksYearColumn" prefWidth="61.0" text="Year" />
+                                    <TableColumn fx:id="loanBooksDueColumn" prefWidth="103.0" text="Time Remaining" />
+                                    <TableColumn fx:id="loanBooksAuthorColumn" prefWidth="97.0" text="Author" />
                                 </columns>
                                  <columnResizePolicy>
                                     <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
@@ -121,12 +122,12 @@
                       </Tab>
                       <Tab text="DVDs">
                            <content>
-                              <TableView prefHeight="200.0" prefWidth="200.0">
+                              <TableView fx:id="loanDvdsTable" prefHeight="200.0" prefWidth="200.0">
                                 <columns>
-                                    <TableColumn prefWidth="124.0" text="Title" />
-                                    <TableColumn prefWidth="125.0" text="ID" />
-                                    <TableColumn prefWidth="78.0" text="Year" />
-                                    <TableColumn prefWidth="110.0" text="Time Remaining" />
+                                    <TableColumn fx:id="loanDvdsTitleColumn" prefWidth="124.0" text="Title" />
+                                    <TableColumn fx:id="loanDvdsIdColumn" prefWidth="125.0" text="ID" />
+                                    <TableColumn fx:id="loanDvdsYearColumn" prefWidth="78.0" text="Year" />
+                                    <TableColumn fx:id="loanDvdsDueColumn" prefWidth="110.0" text="Time Remaining" />
                                 </columns>
                                  <columnResizePolicy>
                                     <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
@@ -136,13 +137,13 @@
                       </Tab>
                         <Tab text="Digital Media">
                            <content>
-                              <TableView prefHeight="200.0" prefWidth="200.0">
+                              <TableView fx:id="loanAudioTable" prefHeight="200.0" prefWidth="200.0">
                                 <columns>
-                                    <TableColumn prefWidth="77.0" text="Type" />
-                                    <TableColumn prefWidth="139.0" text="Title" />
-                                    <TableColumn prefWidth="66.0" text="Year" />
-                                    <TableColumn prefWidth="62.0" text="ID" />
-                                    <TableColumn prefWidth="93.0" text="Time Remaining" />
+                                    <TableColumn fx:id="loanAudioTypeColumn" prefWidth="77.0" text="Type" />
+                                    <TableColumn fx:id="loanAudioTitleColumn" prefWidth="139.0" text="Title" />
+                                    <TableColumn fx:id="loanAudioYearColumn" prefWidth="66.0" text="Year" />
+                                    <TableColumn fx:id="loanAudioIdColumn" prefWidth="62.0" text="ID" />
+                                    <TableColumn fx:id="loanAudioDueColumn" prefWidth="93.0" text="Time Remaining" />
                                 </columns>
                                  <columnResizePolicy>
                                     <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
@@ -152,12 +153,12 @@
                         </Tab>
                         <Tab text="Misc Items">
                            <content>
-                              <TableView fx:id="miscTable">
+                              <TableView fx:id="loanMiscTable">
                                  <columns>
-                                    <TableColumn maxWidth="95.0" minWidth="-1.0" prefWidth="95.0" text="Title" />
-                                    <TableColumn prefWidth="82.0" text="ID" />
-                                    <TableColumn prefWidth="70.0" text="Type" />
-                                    <TableColumn prefWidth="68.0" text="Units Lent" />
+                                    <TableColumn fx:id="loanMiscTitleColumn" maxWidth="95.0" minWidth="-1.0" prefWidth="95.0" text="Title" />
+                                    <TableColumn fx:id="loanMiscIdColumn" prefWidth="82.0" text="ID" />
+                                    <TableColumn fx:id="loanMiscTypeColumn" prefWidth="70.0" text="Type" />
+                                    <TableColumn fx:id="loanMiscDueColumn" prefWidth="68.0" text="Time Remaining" />
                                  </columns>
                                  <columnResizePolicy>
                                     <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
@@ -169,9 +170,9 @@
                   </TabPane>
                </content>
           </Tab>
-            <Tab fx:id="patronsTable" text="Registered Patrons">
+            <Tab text="Registered Patrons">
                <content>
-                  <TableView prefHeight="371.0" prefWidth="383.0">
+                  <TableView fx:id="patronsTable" prefHeight="371.0" prefWidth="383.0">
                     <columns>
                       <TableColumn fx:id="patronsFirstnameColumn" prefWidth="81.0" text="First Name" />
                       <TableColumn fx:id="patronsLastnameColumn" prefWidth="86.0" text="Last Name" />
@@ -204,9 +205,9 @@
                <content>
                   <VBox prefHeight="200.0" prefWidth="100.0" spacing="5.0">
                      <children>
-                        <ChoiceBox fx:id="patronItemChoiceBox" prefWidth="150.0" />
-                        <ChoiceBox fx:id="checkoutItemChoiceBox" prefWidth="150.0" />
-                        <Button mnemonicParsing="false" prefHeight="25.0" prefWidth="165.0" text="Checkout Item" />
+                        <ComboBox fx:id="patronItemBox" prefWidth="150.0" />
+                        <ComboBox fx:id="checkoutItemBox" prefWidth="150.0" />
+                        <Button fx:id="checkoutButton" mnemonicParsing="false" prefHeight="25.0" prefWidth="165.0" text="Checkout Item" />
                      </children>
                      <padding>
                         <Insets left="10.0" right="10.0" top="10.0" />
@@ -220,15 +221,15 @@
       </TabPane>
    </left>
    <right>
-      <TabPane prefHeight="400.0" prefWidth="130.0" tabClosingPolicy="UNAVAILABLE" BorderPane.alignment="CENTER">
+      <TabPane prefHeight="400.0" prefWidth="220.0" tabClosingPolicy="UNAVAILABLE" BorderPane.alignment="CENTER">
         <tabs>
           <Tab text="Register Patron">
                <content>
-                  <VBox prefHeight="200.0" prefWidth="100.0" spacing="5.0">
+                  <VBox prefHeight="371.0" prefWidth="176.0" spacing="5.0">
                      <children>
-                        <TextField promptText="First name" />
-                        <TextField promptText="Last name" />
-                        <TextField promptText="Age" />
+                        <TextField fx:id="patronFirstField" promptText="First name" />
+                        <TextField fx:id="patronLastField" promptText="Last name" />
+                        <TextField fx:id="patronAgeField" promptText="Age" />
                         <Button fx:id="registerPatronButton" mnemonicParsing="false" prefHeight="23.0" prefWidth="113.0" text="Register Patron" />
                      </children>
                      <padding>
@@ -239,8 +240,9 @@
                <content>
                   <VBox prefHeight="200.0" prefWidth="100.0" spacing="5.0">
                      <children>
-                        <ChoiceBox prefWidth="150.0" />
-                        <ListView />
+                        <ComboBox fx:id="loansPatronBox" prefWidth="150.0" />
+                        <ListView fx:id="patronLoansList" />
+                        <Button fx:id="returnButton" mnemonicParsing="false" text="Return Item" />
                      </children>
                      <padding>
                         <Insets left="10.0" right="10.0" top="10.0" />

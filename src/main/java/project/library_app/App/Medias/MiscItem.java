@@ -1,11 +1,11 @@
 package project.library_app.App.Medias;
 
-public class MiscItem extends AbstractLibraryItem{
+public class MiscItem extends LibraryItem{
 
     private final String type;
 
-    public MiscItem(String title, int id, int year, String type) {
-        super(title, id, year);
+    public MiscItem(String title, String isbn, int year, String type) {
+        super(title, isbn, year);
         this.type = type;
     }
 
@@ -15,6 +15,6 @@ public class MiscItem extends AbstractLibraryItem{
 
     @Override
     public int getLoanPeriodDays() {
-        return 0;
+        return 10;
     }
 }

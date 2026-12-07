@@ -1,8 +1,7 @@
 package project.library_app.App.Checkout;
 
-import javafx.event.ActionEvent;
-import javafx.event.EventHandler;
 import project.library_app.App.Cache.AppCache;
+import project.library_app.Required.BoundedHistoryStack;
 
 public class Patron {
 
@@ -10,6 +9,7 @@ public class Patron {
     private final String lastName;
     private final int age;
     private final int id;
+    private final BoundedHistoryStack<CheckoutRecord> history = new BoundedHistoryStack<>(5);
 
     public Patron(String firstName, String lastName, int age, int id) {
         this.firstName = firstName;
@@ -30,12 +30,15 @@ public class Patron {
     public int getId() {
         return id;
     }
+    public BoundedHistoryStack<CheckoutRecord> getHistory() {
+        return history;
+    }
 
     public void add() {
         AppCache.getPatrons().add(this);
     }
 
     public Integer getItemCount() {
-        return 0;
+        return (int) AppCache.getLoans().stream().filter(r -> r.getPatron() == this).count();
     }
 }

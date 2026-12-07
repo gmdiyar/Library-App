@@ -1,11 +1,11 @@
 package project.library_app.App.Medias;
 
-public class AudioBook extends AbstractLibraryItem{
+public class AudioBook extends LibraryItem implements Renewable {
 
     private final String narrator;
 
-    public AudioBook(String title, int id, int year, String narrator) {
-        super(title, id, year);
+    public AudioBook(String title, String isbn, int year, String narrator) {
+        super(title, isbn, year);
         this.narrator = narrator;
     }
 
@@ -15,6 +15,11 @@ public class AudioBook extends AbstractLibraryItem{
 
     @Override
     public int getLoanPeriodDays() {
-        return 0;
+        return 14;
+    }
+
+    @Override
+    public boolean renew() {
+        return true;
     }
 }

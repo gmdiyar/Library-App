@@ -46,7 +46,7 @@ public class LeftPanelPopulator {
             }
             try {
                 int yearValue = Integer.parseInt(year.getText().trim());
-                MediaEntryLogic.newBook(title.getText(), author.getValue(), yearValue);
+                MediaEntryLogic.newBook(title.getText(), author.getValue(), ISBN.getText().trim(), yearValue);
             } catch (NumberFormatException ex) {
                 System.out.println("Bad number format for year field, ensure only numbers are entered: " + ex);
             }

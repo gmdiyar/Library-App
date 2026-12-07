@@ -2,6 +2,7 @@ package project.library_app.App.Cache;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import project.library_app.App.Checkout.CheckoutRecord;
 import project.library_app.App.Checkout.Patron;
 import project.library_app.App.Medias.*;
 
@@ -23,4 +24,12 @@ public class AppCache {
 
     private static final ObservableList<Patron> PATRONS = FXCollections.observableArrayList();
     public static ObservableList<Patron> getPatrons() { return PATRONS; }
+
+    // Every item of every type, in one list
+    private static final ObservableList<LibraryItem> CATALOG = FXCollections.observableArrayList();
+    public static ObservableList<LibraryItem> getCatalog() { return CATALOG; }
+
+    // Active checkouts
+    private static final ObservableList<CheckoutRecord> LOANS = FXCollections.observableArrayList();
+    public static ObservableList<CheckoutRecord> getLoans() { return LOANS; }
 }
