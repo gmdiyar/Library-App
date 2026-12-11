@@ -41,4 +41,9 @@ public class Patron {
     public Integer getItemCount() {
         return (int) AppCache.getLoans().stream().filter(r -> r.getPatron() == this).count();
     }
+
+    @Override
+    public String toString() {
+        return firstName + " " + lastName + " (#" + id + ")";
+    }
 }

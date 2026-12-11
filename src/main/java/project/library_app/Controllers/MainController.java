@@ -2,6 +2,7 @@ package project.library_app.Controllers;
 
 import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.beans.property.ReadOnlyStringWrapper;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
@@ -10,12 +11,19 @@ import project.library_app.App.Checkout.CheckoutLogic;
 import project.library_app.App.Checkout.CheckoutRecord;
 import project.library_app.App.Checkout.Patron;
 import project.library_app.App.Checkout.RegisterPatron;
+import project.library_app.App.Exceptions.ItemNotAvailableException;
 import project.library_app.App.Exceptions.LibraryException;
 import project.library_app.App.Medias.*;
 import project.library_app.App.Cache.AppCache;
 import project.library_app.App.LeftPanelPopulator;
+import project.library_app.App.TestDataLoader;
+import project.library_app.Required.CatalogSort;
+import project.library_app.Required.FollowUpQueue;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
 
 public class MainController {
 
@@ -176,6 +184,22 @@ public class MainController {
     private ListView<CheckoutRecord> patronLoansList;
     @FXML
     private Button returnButton;
+    @FXML
+    private Button followUpButton;
+    @FXML
+    private Button loadTestDataButton;
+    @FXML
+    private Button sortCatalogButton;
+    @FXML
+    private ChoiceBox<String> sortAlgorithmBox;
+    @FXML
+    private ChoiceBox<String> sortKeyBox;
+    @FXML
+    private TextField searchTitleField;
+    @FXML
+    private Button searchTitleButton;
+    @FXML
+    private Label searchResultLabel;
 
     @FXML
     public void initialize() {
@@ -292,6 +316,13 @@ public class MainController {
                 CheckoutRecord record = CheckoutLogic.checkout(patron, item, LocalDate.now());
                 System.out.println("Checked out: " + record);
                 refreshTables();
+            } catch (ItemNotAvailableException ex) {
+                try {
+                    CheckoutLogic.placeHold(patron, item);
+                    System.out.println(ex.getMessage() + " Hold placed. Queue: " + item.getHolds());
+                } catch (LibraryException holdEx) {
+                    System.out.println("Hold failed: " + holdEx.getMessage());
+                }
             } catch (LibraryException ex) {
                 System.out.println("Checkout failed: " + ex.getMessage());
             }
@@ -320,10 +351,27 @@ public class MainController {
                 System.out.println("Select a loan to return first.");
                 return;
             }
-            CheckoutLogic.returnItem(record);
+            CheckoutRecord next = CheckoutLogic.returnItem(record);
             System.out.println("Returned: " + record);
+            if (next != null) System.out.println("Passed to next in queue: " + next);
             refreshTables();
         });
+
+        followUpButton.setOnAction(e -> FollowUpQueue.print(AppCache.getLoans()));
+
+        loadTestDataButton.setOnAction(e -> {
+            TestDataLoader.load();
+            refreshTables();
+            loadTestDataButton.setDisable(true);
+        });
+
+        sortAlgorithmBox.getItems().addAll("Bubble Sort", "Merge Sort");
+        sortAlgorithmBox.setValue("Merge Sort");
+        sortKeyBox.getItems().addAll("Title", "Checkout Count");
+        sortKeyBox.setValue("Title");
+        sortCatalogButton.setOnAction(e -> sortCatalogs());
+        searchTitleButton.setOnAction(e -> searchByTitle());
+        searchTitleField.setOnAction(e -> searchByTitle());
 
         registerPatronButton.setOnAction(e -> {
             try {
@@ -346,6 +394,39 @@ public class MainController {
             case "Audio Media" -> LeftPanelPopulator.populateForAudio(innerLeftVBOX);
             case "Other Media" -> LeftPanelPopulator.populateForOther(innerLeftVBOX);
         }
+    }
+
+    private void sortCatalogs() {
+        boolean bubble = sortAlgorithmBox.getValue().equals("Bubble Sort");
+        Comparator<LibraryItem> order = sortKeyBox.getValue().equals("Title")
+                ? CatalogSort.BY_TITLE : CatalogSort.BY_CHECKOUT_COUNT;
+
+        sortList(AppCache.getCatalog(), order, bubble);
+        sortList(AppCache.getBooks(), order, bubble);
+        sortList(AppCache.getDVDs(), order, bubble);
+        sortList(AppCache.getAudiobooks(), order, bubble);
+        sortList(AppCache.getMiscitems(), order, bubble);
+        System.out.println("Catalog sorted by " + sortKeyBox.getValue() + " using " + sortAlgorithmBox.getValue() + ".");
+    }
+
+    private static <T extends LibraryItem> void sortList(ObservableList<T> list, Comparator<LibraryItem> order, boolean bubble) {
+        List<T> sorted;
+        if (bubble) {
+            sorted = new ArrayList<>(list);
+            CatalogSort.bubbleSort(sorted, order);
+        } else {
+            sorted = CatalogSort.mergeSort(list, order);
+        }
+        list.setAll(sorted);
+    }
+
+    private void searchByTitle() {
+        String title = searchTitleField.getText().trim();
+        List<LibraryItem> byTitle = CatalogSort.mergeSort(AppCache.getCatalog(), CatalogSort.BY_TITLE);
+        LibraryItem found = CatalogSort.binarySearchByTitle(byTitle, title);
+        String result = found == null ? "No item titled \"" + title + "\"." : found.toString();
+        searchResultLabel.setText(result);
+        System.out.println("Binary search for \"" + title + "\": " + result);
     }
 
     private static String timeRemaining(CheckoutRecord record) {

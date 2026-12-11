@@ -1,10 +1,13 @@
 package project.library_app.App.Medias;
 
+import project.library_app.Required.HoldQueue;
+
 public abstract class LibraryItem implements Comparable<LibraryItem>{
     private final String title;
     private final String isbn;
     private final int year;
     private int checkoutCount;
+    private final HoldQueue holds = new HoldQueue();
 
     public LibraryItem(String title, String isbn, int year) {
         this.title = title;
@@ -31,6 +34,10 @@ public abstract class LibraryItem implements Comparable<LibraryItem>{
 
     public void recordCheckout() {
         checkoutCount++;
+    }
+
+    public HoldQueue getHolds() {
+        return holds;
     }
 
     public abstract int getLoanPeriodDays();

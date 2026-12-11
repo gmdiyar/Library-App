@@ -5,6 +5,7 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ChoiceBox?>
 <?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ListView?>
 <?import javafx.scene.control.Tab?>
 <?import javafx.scene.control.TabPane?>
@@ -243,6 +244,34 @@
                         <ComboBox fx:id="loansPatronBox" prefWidth="150.0" />
                         <ListView fx:id="patronLoansList" />
                         <Button fx:id="returnButton" mnemonicParsing="false" text="Return Item" />
+                        <Button fx:id="followUpButton" mnemonicParsing="false" text="Follow-Up Report" />
+                     </children>
+                     <padding>
+                        <Insets left="10.0" right="10.0" top="10.0" />
+                     </padding></VBox>
+               </content>
+          </Tab>
+          <Tab text="Testing">
+               <content>
+                  <VBox spacing="5.0">
+                     <children>
+                        <Button fx:id="loadTestDataButton" mnemonicParsing="false" text="Load Test Data" />
+                     </children>
+                     <padding>
+                        <Insets left="10.0" right="10.0" top="10.0" />
+                     </padding></VBox>
+               </content>
+          </Tab>
+          <Tab text="Sort/Search">
+               <content>
+                  <VBox spacing="5.0">
+                     <children>
+                        <ChoiceBox fx:id="sortAlgorithmBox" prefWidth="150.0" />
+                        <ChoiceBox fx:id="sortKeyBox" prefWidth="150.0" />
+                        <Button fx:id="sortCatalogButton" mnemonicParsing="false" text="Sort Catalog" />
+                        <TextField fx:id="searchTitleField" promptText="Exact title" />
+                        <Button fx:id="searchTitleButton" mnemonicParsing="false" text="Binary Search" />
+                        <Label fx:id="searchResultLabel" wrapText="true" />
                      </children>
                      <padding>
                         <Insets left="10.0" right="10.0" top="10.0" />
