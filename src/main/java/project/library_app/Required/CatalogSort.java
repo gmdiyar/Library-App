@@ -6,19 +6,6 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
-/*
- * Big-O (n = number of items in the catalog)
- *
- * bubbleSort:          O(n^2) average and worst case: up to n-1 passes, each comparing up to n-1 neighbours.
- *                      O(n) best case: an already-sorted list stops after one pass with no swaps. O(1) extra space.
- * mergeSort:           O(n log n) in every case: the list is halved about log n times and every level merges all n items.
- *                      O(n) extra space for the merged lists.
- * binarySearchByTitle: O(log n): each comparison halves the range still to search. The list must already be sorted by title.
- *
- * For a catalog of 50,000 items I would use merge sort. Bubble sort would need on the order of 50,000^2 = 2.5 billion
- * comparisons, while merge sort needs about 50,000 * log2(50,000), roughly 780,000. Merge sort is also stable, so items
- * that tie (for example on checkout count) keep their previous order. Its O(n) extra memory is a small price at that size.
- */
 public class CatalogSort {
 
     public static final Comparator<LibraryItem> BY_TITLE = Comparator.naturalOrder();
