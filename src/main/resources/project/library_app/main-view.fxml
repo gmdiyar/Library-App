@@ -7,6 +7,8 @@
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.SplitPane?>
 <?import javafx.scene.control.Tab?>
 <?import javafx.scene.control.TabPane?>
 <?import javafx.scene.control.TableColumn?>
@@ -222,80 +224,92 @@
       </TabPane>
    </left>
    <right>
-      <TabPane prefHeight="400.0" prefWidth="220.0" tabClosingPolicy="UNAVAILABLE" BorderPane.alignment="CENTER">
-        <tabs>
-          <Tab text="Register Patron">
-               <content>
-                  <VBox prefHeight="371.0" prefWidth="176.0" spacing="5.0">
-                     <children>
-                        <TextField fx:id="patronFirstField" promptText="First name" />
-                        <TextField fx:id="patronLastField" promptText="Last name" />
-                        <TextField fx:id="patronAgeField" promptText="Age" />
-                        <Button fx:id="registerPatronButton" mnemonicParsing="false" prefHeight="23.0" prefWidth="113.0" text="Register Patron" />
-                     </children>
-                     <padding>
-                        <Insets left="10.0" right="10.0" top="10.0" />
-                     </padding></VBox>
-               </content></Tab>
-          <Tab text="Checkouts">
-               <content>
-                  <VBox prefHeight="200.0" prefWidth="100.0" spacing="5.0">
-                     <children>
-                        <ComboBox fx:id="loansPatronBox" prefWidth="150.0" />
-                        <ListView fx:id="patronLoansList" />
-                        <Button fx:id="returnButton" mnemonicParsing="false" text="Return Item" />
-                        <Button fx:id="followUpButton" mnemonicParsing="false" text="Follow-Up Report" />
-                     </children>
-                     <padding>
-                        <Insets left="10.0" right="10.0" top="10.0" />
-                     </padding></VBox>
-               </content>
-          </Tab>
-          <Tab text="Testing">
-               <content>
-                  <VBox spacing="5.0">
-                     <children>
-                        <Button fx:id="loadTestDataButton" mnemonicParsing="false" text="Load Test Data" />
-                     </children>
-                     <padding>
-                        <Insets left="10.0" right="10.0" top="10.0" />
-                     </padding></VBox>
-               </content>
-          </Tab>
-          <Tab text="Sort/Search">
-               <content>
-                  <VBox spacing="5.0">
-                     <children>
-                        <ChoiceBox fx:id="sortAlgorithmBox" prefWidth="150.0" />
-                        <ChoiceBox fx:id="sortKeyBox" prefWidth="150.0" />
-                        <Button fx:id="sortCatalogButton" mnemonicParsing="false" text="Sort Catalog" />
-                        <TextField fx:id="searchTitleField" promptText="Title or prefix" />
-                        <Button fx:id="searchTitleButton" mnemonicParsing="false" text="Binary Search" />
-                        <Button fx:id="searchBstButton" mnemonicParsing="false" text="BST Search" />
-                        <Button fx:id="searchPrefixButton" mnemonicParsing="false" text="Prefix Search" />
-                        <Button fx:id="inorderButton" mnemonicParsing="false" text="Print BST In-Order" />
-                        <TextField fx:id="searchIsbnField" promptText="ISBN / ID" />
-                        <Button fx:id="searchIsbnButton" mnemonicParsing="false" text="ISBN Lookup" />
-                        <Label fx:id="searchResultLabel" wrapText="true" />
-                     </children>
-                     <padding>
-                        <Insets left="10.0" right="10.0" top="10.0" />
-                     </padding></VBox>
-               </content>
-          </Tab>
-          <Tab text="Reports">
-               <content>
-                  <VBox spacing="5.0">
-                     <children>
-                        <Button fx:id="reportsButton" mnemonicParsing="false" text="Print Reports" />
-                        <Label fx:id="reportsLabel" wrapText="true" />
-                     </children>
-                     <padding>
-                        <Insets left="10.0" right="10.0" top="10.0" />
-                     </padding></VBox>
-               </content>
-          </Tab>
-        </tabs>
-      </TabPane>
+      <SplitPane dividerPositions="0.5" orientation="VERTICAL" prefWidth="220.0" BorderPane.alignment="CENTER">
+         <items>
+            <TabPane tabClosingPolicy="UNAVAILABLE">
+              <tabs>
+                <Tab text="Register Patron">
+                     <content>
+                        <VBox prefHeight="371.0" prefWidth="176.0" spacing="5.0">
+                           <children>
+                              <TextField fx:id="patronFirstField" promptText="First name" />
+                              <TextField fx:id="patronLastField" promptText="Last name" />
+                              <TextField fx:id="patronAgeField" promptText="Age" />
+                              <Button fx:id="registerPatronButton" mnemonicParsing="false" prefHeight="23.0" prefWidth="113.0" text="Register Patron" />
+                           </children>
+                           <padding>
+                              <Insets left="10.0" right="10.0" top="10.0" />
+                           </padding></VBox>
+                     </content></Tab>
+                <Tab text="Checkouts">
+                     <content>
+                        <VBox prefHeight="200.0" prefWidth="100.0" spacing="5.0">
+                           <children>
+                              <ComboBox fx:id="loansPatronBox" prefWidth="150.0" />
+                              <ListView fx:id="patronLoansList" />
+                              <Button fx:id="returnButton" mnemonicParsing="false" text="Return Item" />
+                              <Button fx:id="followUpButton" mnemonicParsing="false" text="Follow-Up Report" />
+                           </children>
+                           <padding>
+                              <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                           </padding></VBox>
+                     </content>
+                </Tab>
+              </tabs>
+            </TabPane>
+            <TabPane tabClosingPolicy="UNAVAILABLE">
+              <tabs>
+                <Tab text="Sort/Search">
+                     <content>
+                        <ScrollPane fitToWidth="true">
+                           <content>
+                              <VBox spacing="5.0">
+                                 <children>
+                                    <ChoiceBox fx:id="sortAlgorithmBox" prefWidth="150.0" />
+                                    <ChoiceBox fx:id="sortKeyBox" prefWidth="150.0" />
+                                    <Button fx:id="sortCatalogButton" mnemonicParsing="false" text="Sort Catalog" />
+                                    <TextField fx:id="searchTitleField" promptText="Title or prefix" />
+                                    <Button fx:id="searchTitleButton" mnemonicParsing="false" text="Binary Search" />
+                                    <Button fx:id="searchBstButton" mnemonicParsing="false" text="BST Search" />
+                                    <Button fx:id="searchPrefixButton" mnemonicParsing="false" text="Prefix Search" />
+                                    <Button fx:id="inorderButton" mnemonicParsing="false" text="Print BST In-Order" />
+                                    <TextField fx:id="searchIsbnField" promptText="ISBN / ID" />
+                                    <Button fx:id="searchIsbnButton" mnemonicParsing="false" text="ISBN Lookup" />
+                                    <Label fx:id="searchResultLabel" wrapText="true" />
+                                 </children>
+                                 <padding>
+                                    <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                                 </padding></VBox>
+                           </content>
+                        </ScrollPane>
+                     </content>
+                </Tab>
+                <Tab text="Reports">
+                     <content>
+                        <VBox spacing="5.0">
+                           <children>
+                              <Button fx:id="reportsButton" mnemonicParsing="false" text="Print Reports" />
+                              <Label fx:id="reportsLabel" wrapText="true" />
+                           </children>
+                           <padding>
+                              <Insets left="10.0" right="10.0" top="10.0" />
+                           </padding></VBox>
+                     </content>
+                </Tab>
+                <Tab text="Testing">
+                     <content>
+                        <VBox spacing="5.0">
+                           <children>
+                              <Button fx:id="loadTestDataButton" mnemonicParsing="false" text="Load Test Data" />
+                           </children>
+                           <padding>
+                              <Insets left="10.0" right="10.0" top="10.0" />
+                           </padding></VBox>
+                     </content>
+                </Tab>
+              </tabs>
+            </TabPane>
+         </items>
+      </SplitPane>
    </right>
 </BorderPane>
