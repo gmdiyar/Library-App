@@ -1,0 +1,21 @@
+type,title,id,year,author/runtime/narrator/kind,author birth year
+Book,Nineteen Eighty-Four,9781234567019,1949,George Orwell,1903
+Book,The Hobbit,9781234567026,1937,J.R.R. Tolkien,1892
+Book,Pride and Prejudice,9781234567033,1813,Jane Austen,1775
+Book,Animal Farm,9781234567040,1945,George Orwell,1903
+Book,The Time Machine,9781234567057,1895,H.G. Wells,1866
+Book,Emma,9781234567064,1815,Jane Austen,1775
+Book,The Great Gatsby,9781234567071,1925,F. Scott Fitzgerald,1896
+Book,The Fellowship of the Ring,9781234567088,1954,J.R.R. Tolkien,1892
+Book,The War of the Worlds,9781234567095,1898,H.G. Wells,1866
+Book,Sense and Sensibility,9781234567101,1811,Jane Austen,1775
+DVD,The Matrix,DVD-1001,1999,136,
+DVD,Casablanca,DVD-1002,1942,102,
+DVD,Jurassic Park,DVD-1003,1993,127,
+DVD,Metropolis,DVD-1004,1927,153,
+AudioBook,Dracula,AUD-2001,1897,Sam Reed,
+AudioBook,Frankenstein,AUD-2002,1818,Ivy Moore,
+AudioBook,Treasure Island,AUD-2003,1883,Tom Hale,
+Misc,National Geographic - March,MSC-3001,2024,Magazine,
+Misc,Chess Set,MSC-3002,2020,Board Game,
+Misc,Chromebook #3,MSC-3003,2023,Laptop,

@@ -38,9 +38,10 @@ public class Book extends LibraryItem implements Renewable {
         if (this == obj) {
             return true;
         }
-        if (!(obj instanceof Book other)) {
+        if (!(obj instanceof Book)) {
             return false;
         }
+        Book other = (Book) obj;
         return Objects.equals(getIsbn(), other.getIsbn());
     }
 

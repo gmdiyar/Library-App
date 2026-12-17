@@ -4,7 +4,10 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import project.library_app.App.Checkout.CheckoutRecord;
 import project.library_app.App.Checkout.Patron;
+import project.library_app.App.Exceptions.InvalidISBNException;
 import project.library_app.App.Medias.*;
+import project.library_app.Required.BST;
+import project.library_app.Required.MyHashMap;
 
 public class AppCache {
     private static final ObservableList<Author> AUTHORS = FXCollections.observableArrayList();
@@ -25,11 +28,25 @@ public class AppCache {
     private static final ObservableList<Patron> PATRONS = FXCollections.observableArrayList();
     public static ObservableList<Patron> getPatrons() { return PATRONS; }
 
-    // Every item of every type, in one list
     private static final ObservableList<LibraryItem> CATALOG = FXCollections.observableArrayList();
     public static ObservableList<LibraryItem> getCatalog() { return CATALOG; }
 
-    // Active checkouts
+    private static final BST<LibraryItem> TITLE_INDEX = new BST<>();
+    public static BST<LibraryItem> getTitleIndex() { return TITLE_INDEX; }
+
+    private static final MyHashMap<String, LibraryItem> ISBN_INDEX = new MyHashMap<>();
+    public static MyHashMap<String, LibraryItem> getIsbnIndex() { return ISBN_INDEX; }
+
+    public static void addToCatalog(LibraryItem item) {
+        int length = item.getIsbn().length();
+        if (item instanceof Book && length != 10 && length != 13) {
+            throw new InvalidISBNException("ISBN must be 10 or 13 digits: " + item.getIsbn());
+        }
+        CATALOG.add(item);
+        TITLE_INDEX.insert(item);
+        ISBN_INDEX.put(item.getIsbn(), item);
+    }
+
     private static final ObservableList<CheckoutRecord> LOANS = FXCollections.observableArrayList();
     public static ObservableList<CheckoutRecord> getLoans() { return LOANS; }
 }

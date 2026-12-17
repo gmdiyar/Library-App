@@ -6,6 +6,7 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
 import javafx.util.StringConverter;
 import project.library_app.App.Cache.AppCache;
+import project.library_app.App.Exceptions.InvalidISBNException;
 import project.library_app.App.Medias.Author;
 
 public class LeftPanelPopulator {
@@ -49,6 +50,8 @@ public class LeftPanelPopulator {
                 MediaEntryLogic.newBook(title.getText(), author.getValue(), ISBN.getText().trim(), yearValue);
             } catch (NumberFormatException ex) {
                 System.out.println("Bad number format for year field, ensure only numbers are entered: " + ex);
+            } catch (InvalidISBNException ex) {
+                System.out.println("Error, book not added: " + ex);
             }
         });
 

@@ -39,7 +39,13 @@ public class Patron {
     }
 
     public Integer getItemCount() {
-        return (int) AppCache.getLoans().stream().filter(r -> r.getPatron() == this).count();
+        int count = 0;
+        for (CheckoutRecord record : AppCache.getLoans()) {
+            if (record.getPatron() == this) {
+                count++;
+            }
+        }
+        return count;
     }
 
     @Override

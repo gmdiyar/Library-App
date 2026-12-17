@@ -29,9 +29,10 @@ public class Author {
         if (o == this) {
             return true;
         }
-        if (!(o instanceof Author a)) {
+        if (!(o instanceof Author)) {
             return false;
         }
+        Author a = (Author) o;
         return Objects.equals(name, a.name) && birthYear == a.birthYear;
     }
 
