@@ -3,6 +3,16 @@ package project.library_app.Required;
 import java.util.ArrayList;
 import java.util.List;
 
+// I would use a BST instead of a hash map whenever the application calls for
+// order or when ordering matters in the collection. An example of this from the
+// project is the catalog screen, which lists every item alphabetically. Since a
+// hash map sorts every item into buckets, we would need to sort the items again
+// which costs more time.
+//
+// A scenario where I would use a hash map instead of a BST is with the checkout
+// function. Since the lookup function is an exact-key lookup, it would return
+// from the hash map in O(1) average time. This is extremely efficient and
+// exactly why I used it in my application.
 public class BST<E extends Comparable<E>> {
 
     private static class Node<E> {

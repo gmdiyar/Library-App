@@ -6,6 +6,16 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
+// Bubble sort: O(n^2)
+// Merge sort: O(n log n)
+// Binary search: O(log n)
+//
+// The sorting algorithm I would use for a catalogue of size 50,000 would be
+// merge sort. The reason for this is that bubble sort would be far too slow and
+// merge sort is much more practical for arrays of this size. The reason for
+// this is that bubble sort is O(n^2) time complexity, which is 50,000^2 = 2.5
+// billion comparisons. Merge sort, on the other hand, is O(n log n) time which
+// is around 800,000.
 public class CatalogSort {
 
     public static final Comparator<LibraryItem> BY_TITLE =
@@ -80,6 +90,18 @@ public class CatalogSort {
         return null;
     }
 
+    // Recursive prefix search base case: index== list.size(). We have reached
+    // the end of the list so there is nothing left to search; the recursion
+    // ends.
+    // Recursive case:
+    //
+    // 1. Check item at the current index
+    // 2. If the title starts with the prefix, add it to the list.
+    // 3. Call prefixSearch() again with index + 1.
+    //
+    // This works because each recursion we increment the index in order to keep
+    // moving towards the base case. And since the list is alphabetically
+    // sorted, the found items are also sorted alphabetically.
     public static void prefixSearch(List<LibraryItem> list, String prefix, int index, List<LibraryItem> results) {
         if (index == list.size()) {
             return;

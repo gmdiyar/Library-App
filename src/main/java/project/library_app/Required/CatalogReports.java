@@ -27,6 +27,13 @@ public class CatalogReports {
                 .forEach(item -> System.out.println(item.getTitle() + ": " + item.getUnitsLent()));
     }
 
+    // TreeMap in printByAuthor()
+    // The groupingBy() function keeps the author names sorted as they are
+    // inserted, so the books by author report returns/prints alphabetically
+    // without the need for an extra step to sort. I could have used a HashMap
+    // for a faster put/get time O(1), but it would have inserted the authors at
+    // random. The time difference is small enough in this case to sacrifice,
+    // and it's unnoticeable for this scale.
     public static void printByAuthor() {
         System.out.println("----------- Books By Author: -----------");
         TreeMap<String, List<String>> authors = AppCache.getBooks().stream()
@@ -44,6 +51,12 @@ public class CatalogReports {
                         + ", " + -r.getDaysUntilDue() + " days overdue"));
     }
 
+    // HashSet in printAvailable()
+    // I put the checked-out items in a Hash Set so each contains() call is
+    // O(1). This makes the report O(n+m) instead of O(n*m) where n is the
+    // catalogue size and m is the number of active loans. The reason I didn't
+    // use a TreeSet is because it compares items by title so two different
+    // items with the same title would count as duplicates.
     public static void printAvailable() {
         System.out.println("----------- Available Items: -----------");
         HashSet<LibraryItem> checkedOut = AppCache.getLoans().stream()
