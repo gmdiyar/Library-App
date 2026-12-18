@@ -2,6 +2,10 @@
 
 COMP 2247 Final Exam Project. A JavaFX app for a library's items and its patrons.
 
+# Showcase
+
+https://www.youtube.com/watch?v=XSewt2SLdjo
+
 ## Download
 
 Get **Library_App_Final.zip** from the [latest release](https://github.com/gmdiyar/Library-App/releases/tag/Release) and unzip it. Inside:
