@@ -45,6 +45,7 @@ public class MediaEntryLogic {
         System.out.println("New author entry: " + name + " " + birthYear);
     }
 
+    // Only items that implement Renewable can be renewed
     public static boolean renewItem(LibraryItem item) {
         if (item instanceof Renewable) {
             return ((Renewable) item).renew();

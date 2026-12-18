@@ -40,8 +40,10 @@ public abstract class LibraryItem implements Comparable<LibraryItem>{
         return holds;
     }
 
+    // Each item type sets its own loan period
     public abstract int getLoanPeriodDays();
 
+    // Natural order is alphabetical by title
     @Override
     public int compareTo(LibraryItem other) {
         return this.title.compareTo(other.title);

@@ -10,6 +10,7 @@ import java.time.LocalDate;
 
 public class TestDataLoader {
 
+    // Fills the app with patrons, loans, and holds so every feature has data to show
     public static void load() {
         LibraryItem nineteenEightyFour = AppCache.getIsbnIndex().get("9781234567019");
         LibraryItem hobbit = AppCache.getIsbnIndex().get("9781234567026");
@@ -42,6 +43,7 @@ public class TestDataLoader {
         george.add();
         hana.add();
 
+        // Past loans get returned right away, they only add to checkout counts and history
         pastLoan(ben, hobbit, 120);
         pastLoan(chloe, hobbit, 100);
         pastLoan(ana, nineteenEightyFour, 90);
@@ -56,6 +58,7 @@ public class TestDataLoader {
         pastLoan(ben, matrix, 30);
         pastLoan(chloe, chessSet, 20);
 
+        // Current loans, some of these are overdue for the overdue report
         loan(david, hobbit, 2);
         loan(ana, gatsby, 25);
         loan(farah, nineteenEightyFour, 3);
@@ -66,6 +69,7 @@ public class TestDataLoader {
         loan(hana, chromebook, 12);
         loan(ben, timeMachine, 10);
 
+        // Chloe ends up at the 3 hold limit
         CheckoutLogic.placeHold(chloe, hobbit);
         CheckoutLogic.placeHold(emma, hobbit);
         CheckoutLogic.placeHold(george, hobbit);
@@ -77,6 +81,7 @@ public class TestDataLoader {
         System.out.println("Test data loaded");
     }
 
+    // Checks out the item as if it was borrowed daysAgo days ago
     private static CheckoutRecord loan(Patron patron, LibraryItem item, int daysAgo) {
         return CheckoutLogic.checkout(patron, item, LocalDate.now().minusDays(daysAgo));
     }

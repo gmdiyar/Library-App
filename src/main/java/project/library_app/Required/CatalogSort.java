@@ -21,9 +21,11 @@ public class CatalogSort {
     public static final Comparator<LibraryItem> BY_TITLE =
             (a, b) -> a.getTitle().compareTo(b.getTitle());
 
+    // Most checked out first
     public static final Comparator<LibraryItem> BY_CHECKOUT_COUNT =
             (a, b) -> Integer.compare(b.getUnitsLent(), a.getUnitsLent());
 
+    // Swaps neighbors that are out of order, each pass moves the largest to the end
     public static <E> void bubbleSort(List<E> list, Comparator<? super E> comparator) {
         for (int i = 0; i < list.size() - 1; i++) {
             for (int j = 0; j < list.size() - 1 - i; j++) {
@@ -41,6 +43,7 @@ public class CatalogSort {
         mergeSort(list, temp, 0, list.size() - 1, comparator);
     }
 
+    // Splits the range in half, sorts both halves, then merges them
     private static <E> void mergeSort(List<E> list, List<E> temp, int left, int right, Comparator<? super E> comparator) {
         if (left >= right) {
             return;
@@ -51,6 +54,7 @@ public class CatalogSort {
         mergeHelper(list, temp, left, mid, right, comparator);
     }
 
+    // Copies the range to temp and merges the two sorted halves back into the list
     private static <E> void mergeHelper(List<E> list, List<E> temp, int left, int mid, int right, Comparator<? super E> comparator) {
         for (int i = left; i <= right; i++) {
             temp.set(i, list.get(i));
@@ -68,11 +72,13 @@ public class CatalogSort {
             }
         }
 
+        // Leftovers from the right half are already in place
         while (i <= mid) {
             list.set(k++, temp.get(i++));
         }
     }
 
+    // Halves the search range each step, the list has to be sorted by title first
     public static LibraryItem binarySearch(List<LibraryItem> list, String title) {
         int low = 0;
         int high = list.size() - 1;

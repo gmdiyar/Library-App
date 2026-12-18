@@ -4,6 +4,7 @@ import project.library_app.App.Checkout.CheckoutRecord;
 import java.util.PriorityQueue;
 
 public class FollowUpQueue {
+    // Prints the loans in insertion order, then polls them out by nearest due date
     public static void print(Iterable<CheckoutRecord> loans) {
         PriorityQueue<CheckoutRecord> queue = new PriorityQueue<>(CheckoutRecord.BY_DUE_DATE);
 

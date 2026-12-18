@@ -64,9 +64,11 @@ public class Capstone_Giyash {
 
     public static void main(String[] args) {
 
+        // Part H: load the catalog from the CSV, this also builds both indexes
         System.out.println("----------- Load Catalog: -----------");
         CatalogLoader.load("catalog.csv");
 
+        // Part F: BST and hash map indexes
         System.out.println("----------- BST In-Order: -----------");
         for (LibraryItem item : AppCache.getTitleIndex().inorder()) {
             System.out.println(item.getTitle());
@@ -77,6 +79,7 @@ public class Capstone_Giyash {
         System.out.println("----------- Load Patrons and Loans: -----------");
         TestDataLoader.load();
 
+        // Part E: sorting and searching
         System.out.println("----------- Bubble Sort By Checkout Count: -----------");
         List<LibraryItem> items = new ArrayList<>(AppCache.getCatalog());
         CatalogSort.bubbleSort(items, CatalogSort.BY_CHECKOUT_COUNT);
@@ -94,6 +97,7 @@ public class Capstone_Giyash {
         System.out.println("Binary search Casablanca: " + CatalogSort.binarySearch(items, "Casablanca"));
         System.out.println("Binary search Moby Dick: " + CatalogSort.binarySearch(items, "Moby Dick"));
 
+        // Part I: recursive prefix search
         List<LibraryItem> results = new ArrayList<>();
         CatalogSort.prefixSearch(items, "The", 0, results);
         System.out.println("Titles starting with The:");
@@ -101,6 +105,7 @@ public class Capstone_Giyash {
             System.out.println(item.getTitle());
         }
 
+        // Part C: three patrons on hold, then the return dequeues the first one
         System.out.println("----------- Checkouts and Holds: -----------");
         Patron ana = AppCache.getPatrons().get(0);
         Patron ben = AppCache.getPatrons().get(1);
@@ -127,15 +132,19 @@ public class Capstone_Giyash {
             System.out.println(patron);
         }
 
+        // Part D: due date priority queue
         System.out.println("----------- Due Dates: -----------");
         FollowUpQueue.print(AppCache.getLoans());
 
+        // Part G: stream reports
         CatalogReports.printReports();
 
+        // Part A: instanceof check for Renewable
         System.out.println("----------- Renewable: -----------");
         System.out.println(AppCache.getBooks().get(0).getTitle() + " renewed: " + MediaEntryLogic.renewItem(AppCache.getBooks().get(0)));
         System.out.println(AppCache.getDVDs().get(0).getTitle() + " renewed: " + MediaEntryLogic.renewItem(AppCache.getDVDs().get(0)));
 
+        // Part H: custom exceptions
         System.out.println("----------- Exceptions: -----------");
         try {
             CheckoutLogic.checkout(ana, metropolis, LocalDate.now());
@@ -156,6 +165,7 @@ public class Capstone_Giyash {
         }
 
         try {
+            // Part B: Ana's history is already at capacity
             ana.getHistory().push(record);
         } catch (HistoryFullException e) {
             System.out.println("Caught: " + e);

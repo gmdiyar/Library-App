@@ -5,14 +5,14 @@ import java.util.List;
 
 // I would use a BST instead of a hash map whenever the application calls for
 // order or when ordering matters in the collection. An example of this from the
-// project is the catalog screen, which lists every item alphabetically. Since a
-// hash map sorts every item into buckets, we would need to sort the items again
-// which costs more time.
+// project is the Print BST In-Order button, which lists every item
+// alphabetically. Since a hash map scatters every item into buckets, we would
+// need to sort the items again which costs more time.
 //
-// A scenario where I would use a hash map instead of a BST is with the checkout
-// function. Since the lookup function is an exact-key lookup, it would return
-// from the hash map in O(1) average time. This is extremely efficient and
-// exactly why I used it in my application.
+// A scenario where I would use a hash map instead of a BST is with the ISBN
+// Lookup button. Since the lookup function is an exact-key lookup, it would
+// return from the hash map in O(1) average time. This is extremely efficient
+// and exactly why I used it in my application.
 public class BST<E extends Comparable<E>> {
 
     private static class Node<E> {
@@ -32,6 +32,7 @@ public class BST<E extends Comparable<E>> {
         root = insert(root, e);
     }
 
+    // Smaller titles go left, equal or bigger titles go right
     private Node<E> insert(Node<E> node, E e) {
         if (node == null) {
             size++;
@@ -51,6 +52,7 @@ public class BST<E extends Comparable<E>> {
         return search(root, e);
     }
 
+    // Goes left or right by title until it finds a match or hits null
     private E search(Node<E> node, E e) {
         if (node == null) {
             return null;
@@ -65,6 +67,7 @@ public class BST<E extends Comparable<E>> {
         return node.element;
     }
 
+    // Left, node, right visits every item in alphabetical order with no sort step
     public List<E> inorder() {
         List<E> result = new ArrayList<>();
         inorder(root, result);

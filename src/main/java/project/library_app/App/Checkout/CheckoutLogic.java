@@ -11,6 +11,7 @@ import java.time.LocalDate;
 
 public class CheckoutLogic {
 
+    // Returns the active loan for the item, or null if it's on the shelf
     public static CheckoutRecord findLoan(LibraryItem item) {
         for (CheckoutRecord record : AppCache.getLoans()) {
             if (record.getItem().equals(item)) {
@@ -20,6 +21,7 @@ public class CheckoutLogic {
         return null;
     }
 
+    // Creates the loan, bumps the checkout count, and adds it to the patron's history
     public static CheckoutRecord checkout(Patron patron, LibraryItem item, LocalDate checkoutDate) {
         if (findLoan(item) != null) {
             throw new ItemNotAvailableException(item.getTitle() + " is already checked out");
@@ -29,6 +31,7 @@ public class CheckoutLogic {
         item.recordCheckout();
         AppCache.getLoans().add(record);
 
+        // A full history shouldn't stop the checkout itself
         try {
             patron.getHistory().push(record);
         } catch (HistoryFullException e) {
@@ -37,6 +40,7 @@ public class CheckoutLogic {
         return record;
     }
 
+    // Adds the patron to the item's hold queue, max 3 holds per patron
     public static void placeHold(Patron patron, LibraryItem item) {
         CheckoutRecord loan = findLoan(item);
         if (loan != null && loan.getPatron() == patron) {
@@ -58,6 +62,7 @@ public class CheckoutLogic {
         item.getHolds().enqueue(patron);
     }
 
+    // Ends the loan and hands the item to the next patron in the hold queue
     public static CheckoutRecord returnItem(CheckoutRecord record) {
         LibraryItem item = record.getItem();
         AppCache.getLoans().remove(record);

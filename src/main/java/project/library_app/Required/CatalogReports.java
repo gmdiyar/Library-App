@@ -28,8 +28,8 @@ public class CatalogReports {
     }
 
     // TreeMap in printByAuthor()
-    // The groupingBy() function keeps the author names sorted as they are
-    // inserted, so the books by author report returns/prints alphabetically
+    // The TreeMap passed to groupingBy() keeps the author names sorted as they
+    // are inserted, so the books by author report returns/prints alphabetically
     // without the need for an extra step to sort. I could have used a HashMap
     // for a faster put/get time O(1), but it would have inserted the authors at
     // random. The time difference is small enough in this case to sacrifice,

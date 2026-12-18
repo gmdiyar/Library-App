@@ -31,12 +31,14 @@ public class AppCache {
     private static final ObservableList<LibraryItem> CATALOG = FXCollections.observableArrayList();
     public static ObservableList<LibraryItem> getCatalog() { return CATALOG; }
 
+    // Both indexes hold the same catalog, BST by title and hash map by ISBN
     private static final BST<LibraryItem> TITLE_INDEX = new BST<>();
     public static BST<LibraryItem> getTitleIndex() { return TITLE_INDEX; }
 
     private static final MyHashMap<String, LibraryItem> ISBN_INDEX = new MyHashMap<>();
     public static MyHashMap<String, LibraryItem> getIsbnIndex() { return ISBN_INDEX; }
 
+    // Checks book ISBNs, then adds the item to the catalog and both indexes
     public static void addToCatalog(LibraryItem item) {
         int length = item.getIsbn().length();
         if (item instanceof Book && length != 10 && length != 13) {

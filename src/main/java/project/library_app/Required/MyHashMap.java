@@ -2,6 +2,7 @@ package project.library_app.Required;
 
 import java.util.LinkedList;
 
+// Hash table using separate chaining, each bucket is a linked list of entries
 public class MyHashMap<K, V> {
 
     static class Entry<K, V> {
@@ -46,6 +47,7 @@ public class MyHashMap<K, V> {
         return null;
     }
 
+    // Updates the key if it exists, otherwise adds it and resizes past 0.75 load
     public void put(K key, V value) {
         Entry<K, V> entry = findEntry(key);
         if (entry != null) {
@@ -59,6 +61,7 @@ public class MyHashMap<K, V> {
         }
     }
 
+    // Only one bucket gets searched so lookups are O(1) on average
     public V get(K key) {
         Entry<K, V> entry = findEntry(key);
         if (entry == null) {
@@ -83,6 +86,7 @@ public class MyHashMap<K, V> {
         return size;
     }
 
+    // Doubles the bucket count and puts every entry back into its new bucket
     private void rehash() {
         LinkedList<Entry<K, V>>[] oldBuckets = buckets;
         capacity = capacity * 2;

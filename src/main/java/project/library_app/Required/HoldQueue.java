@@ -4,6 +4,7 @@ import project.library_app.App.Checkout.Patron;
 import java.util.Iterator;
 import java.util.NoSuchElementException;
 
+// FIFO queue of patrons waiting on an item, built on my own doubly linked nodes
 public class HoldQueue implements Iterable<Patron> {
 
     private static class Node {
@@ -20,6 +21,7 @@ public class HoldQueue implements Iterable<Patron> {
     private final Node tail;
     private int size;
 
+    // Head and tail are empty sentinel nodes so the ends never need null checks
     public HoldQueue() {
         head = new Node(null);
         tail = new Node(null);
@@ -28,6 +30,7 @@ public class HoldQueue implements Iterable<Patron> {
         size = 0;
     }
 
+    // Adds the patron to the back of the line, right before tail
     public void enqueue(Patron p) {
         if (p == null) throw new IllegalArgumentException("Patron cannot be null");
 
@@ -41,6 +44,7 @@ public class HoldQueue implements Iterable<Patron> {
         size++;
     }
 
+    // Removes and returns the patron at the front of the line
     public Patron dequeue() {
         if (size == 0) {
             throw new NoSuchElementException("Queue is empty");
@@ -97,6 +101,7 @@ public class HoldQueue implements Iterable<Patron> {
     @Override
     public Iterator<Patron> iterator() { return new HoldIterator(); }
 
+    // Walks from head to tail so the queue works in a for-each loop
     private class HoldIterator implements Iterator<Patron> {
         private Node current = head.next;
         public boolean hasNext() { return current != tail; }

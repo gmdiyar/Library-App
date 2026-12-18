@@ -17,9 +17,11 @@ public class CheckoutRecord {
         this.item = item;
         this.patron = patron;
         this.checkoutDate = checkoutDate;
+        // Due date depends on the item type's loan period
         this.dueDate = checkoutDate.plusDays(item.getLoanPeriodDays());
     }
 
+    // Nearest due date first, ties go by title
     public static final Comparator<CheckoutRecord> BY_DUE_DATE =
             Comparator.comparing(CheckoutRecord::getDueDate)
                     .thenComparing(r -> r.getItem().getTitle());
@@ -40,6 +42,7 @@ public class CheckoutRecord {
         return dueDate;
     }
 
+    // Negative means the item is overdue
     public long getDaysUntilDue() {
         return ChronoUnit.DAYS.between(LocalDate.now(), dueDate);
     }

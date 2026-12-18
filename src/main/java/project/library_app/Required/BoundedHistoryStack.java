@@ -3,6 +3,7 @@ package project.library_app.Required;
 import project.library_app.App.Exceptions.HistoryEmptyException;
 import project.library_app.App.Exceptions.HistoryFullException;
 
+// Fixed size stack that keeps the most recent checkout records
 public class BoundedHistoryStack<T> {
 
     private final T[] items;
@@ -13,6 +14,7 @@ public class BoundedHistoryStack<T> {
         items = (T[]) new Object[capacity];
     }
 
+    // Adds a record to the top, throws once the stack is full
     public void push(T item) {
         if (size == items.length) {
             throw new HistoryFullException(items.length);
@@ -20,6 +22,7 @@ public class BoundedHistoryStack<T> {
         items[size++] = item;
     }
 
+    // Removes and returns the newest record
     public T pop() {
         if (size == 0) {
             throw new HistoryEmptyException(items.length);
@@ -29,6 +32,7 @@ public class BoundedHistoryStack<T> {
         return item;
     }
 
+    // Returns the newest record without removing it
     public T peek() {
         if (size == 0) {
             throw new HistoryEmptyException(items.length);

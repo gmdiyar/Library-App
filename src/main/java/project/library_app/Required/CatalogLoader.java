@@ -10,10 +10,12 @@ import java.io.IOException;
 
 public class CatalogLoader {
 
+    // Loads the catalog from the CSV, the finally block always prints the count
     public static void load(String fileName) {
         int itemsLoaded = 0;
 
         try (BufferedReader input = new BufferedReader(new FileReader(fileName))) {
+            // Skips the header line
             input.readLine();
             String line;
             while ((line = input.readLine()) != null) {
@@ -24,6 +26,7 @@ public class CatalogLoader {
             System.out.println("Error, catalog file not found: " + e);
         } catch (IOException e) {
             System.out.println("Error, I/O exception: " + e);
+        // Any bad line stops the load here
         } catch (Exception e) {
             System.out.println("Error, bad line in catalog file: " + e);
         } finally {
@@ -31,6 +34,7 @@ public class CatalogLoader {
         }
     }
 
+    // The first column decides which item type gets built
     private static void addItem(String[] parts) {
         String title = parts[1];
         String id = parts[2];
